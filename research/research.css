@@ -1,0 +1,185 @@
+.paper-header {
+  max-width: 48rem;
+  margin-block: 2rem 2.4rem;
+}
+
+.paper-header h1 {
+  margin: .38rem 0 1rem;
+  font-size: clamp(2rem, 4.8vw, 3.35rem);
+  line-height: 1.24;
+  overflow-wrap: anywhere;
+}
+
+.paper-kind, .paper-date, .publication p:first-child {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.paper-byline, .paper-date {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .24rem 1.15rem;
+}
+
+.paper-byline a {
+  color: var(--blue);
+  font-weight: 650;
+}
+
+.paper-lead {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.paper-note {
+  margin-top: .7rem;
+  color: var(--muted);
+  font-size: .93rem;
+  line-height: 1.7;
+}
+
+.paper-layout {
+  display: grid;
+  gap: 2rem 3rem;
+  grid-template-columns: minmax(12rem, 15rem) minmax(0, 44rem);
+  align-items: start;
+  padding-bottom: 3rem;
+}
+
+.paper-toc {
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+  padding: .8rem 1rem;
+  max-height: 75vh;
+  overflow: auto;
+}
+
+.paper-toc summary {
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.paper-toc ol {
+  padding-left: 0;
+  margin-top: .5rem;
+  list-style: none;
+}
+
+.paper-toc li a {
+  display: block;
+  padding: .46rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.paper-text h2, .paper-text h3, .paper-text h4, .paper-text h5 {
+  margin: 1.8em 0 .65em;
+  scroll-margin-top: 1rem;
+  line-height: 1.45;
+}
+
+.paper-text h2:first-child {
+  margin-top: 0;
+}
+
+.paper-text p {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  margin-bottom: .9rem;
+}
+
+.paper-text .reference-entry {
+  padding-left: 1.15rem;
+  text-indent: -1.15rem;
+}
+
+.paper-text .formula, .paper-cite {
+  background: var(--paper);
+  padding: .9rem 1.1rem;
+}
+
+.paper-sources, .paper-cite {
+  border-top: 1px solid var(--line);
+  margin: 2.1rem 0 0;
+}
+
+.paper-cite h2 {
+  margin: 0 0 .7rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 1rem 0 1.4rem;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .91rem;
+}
+
+.table-scroll th, .table-scroll td {
+  border: 1px solid var(--line);
+  padding: .55rem .7rem;
+  vertical-align: top;
+  min-width: 5rem;
+}
+
+.table-scroll th {
+  background: var(--paper);
+  text-align: left;
+}
+
+.publications {
+  max-width: 49rem;
+  margin: 0 0 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.publication {
+  border-top: 1px solid var(--line);
+  padding-block: 1.3rem 1.6rem;
+}
+
+.publication h2 {
+  margin: .36rem 0 .65rem;
+  line-height: 1.45;
+  font-size: clamp(1.3rem, 2.5vw, 1.76rem);
+}
+
+.publication a, .paper-toc a, .paper-sources a, .paper-cite a {
+  color: var(--blue);
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .15rem;
+    padding-block: .3rem;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+    gap: 0 .75rem;
+  }
+
+  .main-nav a {
+    white-space: nowrap;
+  }
+
+  .paper-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .paper-header {
+    margin-block: 1.7rem;
+  }
+
+  .paper-toc {
+    max-height: none;
+  }
+}
