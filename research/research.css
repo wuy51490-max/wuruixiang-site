@@ -103,6 +103,16 @@
   margin: 2.1rem 0 0;
 }
 
+.paper-sources ol {
+  padding-inline-start: 1.6rem;
+}
+
+.paper-sources ol li {
+  margin-block: .4rem;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 1rem;
+}
+
 .paper-cite h2 {
   margin: 0 0 .7rem;
 }
