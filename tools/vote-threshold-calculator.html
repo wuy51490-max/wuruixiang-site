@@ -51,6 +51,7 @@
   .note{font-size:13px;color:var(--muted);margin-top:14px}
   .law{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
   footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:460px){.metric{display:grid;gap:4px}.metric b{line-height:1.5}.result{padding:15px}}
 </style>
 </head>
 <body>
@@ -59,7 +60,7 @@
 
 <header>
   <h1>业主大会表决门槛计算器</h1>
-  <p class="sub">按《民法典》第二百七十八条、《广州市物业管理条例》第二十二条的两步法计算：先看参与，再定同意。</p>
+  <p class="sub">先看参与，再看同意。人数和专有部分面积要分别计算，两项都达标才通过。</p>
 </header>
 
 <div class="card">
@@ -83,14 +84,15 @@
 
 <div class="card">
   <h2>二、本次表决事项</h2>
+  <p class="hint">参与人数和参与面积都须达到相应总数的三分之二，正好三分之二算达标。以下同意比例均以实际参与表决的人数和面积为基数。</p>
   <fieldset>
     <label class="opt">
       <input type="radio" name="itemType" value="half" checked>
-      <span><b>一般事项（过半数）</b><br>选聘和解聘物业服务企业、使用维修资金、制定议事规则和管理规约、选举业委会、其他共有和共同管理权利的重大事项。</span>
+      <span><b>一般事项（超过一半，正好一半不通过）</b><br>选聘和解聘物业服务企业、使用维修资金、制定议事规则和管理规约、选举业委会、其他共有和共同管理权利的重大事项。</span>
     </label>
     <label class="opt">
       <input type="radio" name="itemType" value="threeQuarter">
-      <span><b>重大事项（四分之三）</b><br>筹集维修资金、改建重建建筑物及其附属设施、改变共有部分用途或者利用共有部分从事经营活动。</span>
+      <span><b>以下三类事项（四分之三以上，含四分之三）</b><br>筹集维修资金、改建重建建筑物及其附属设施、改变共有部分用途或者利用共有部分从事经营活动。</span>
     </label>
   </fieldset>
 </div>
@@ -120,7 +122,7 @@
   <p class="hint">未投票的业主，其投票权数不计入已表决票。</p>
   <button id="calc" type="button">计算</button>
 
-  <div class="result" id="result">
+  <div class="result" id="result" role="status" aria-live="polite">
     <p class="verdict" id="verdict"></p>
     <p class="hint" id="verdictSub"></p>
 
@@ -129,7 +131,9 @@
     <div class="metric"><span>同意门槛（参与面积）</span><b id="mAreaYes"></b></div>
     <div class="metric"><span>同意门槛（参与人数）</span><b id="mOwnerYes"></b></div>
 
+    <p class="hint">显示比例四舍五入到两位小数。判断使用原始数值，普通事项的两项同意比例都必须严格超过一半。</p>
     <p class="note" id="advice"></p>
+    <p class="hint"><a href="../yeweihui-zhinan/assembly.html#gov-13">核对表决门槛与计算示例</a>　<a href="../yeweihui-legal-service.html#contact">联系吴瑞祥律师</a></p>
   </div>
 
   <p class="law">
@@ -152,21 +156,42 @@
   const pct = (a,b) => b > 0 ? (a / b * 100) : NaN;
   const fmt = n => isNaN(n) ? "—" : n.toFixed(2) + "%";
 
-  function calc(){
-    const totalArea = parseFloat($("totalArea").value) || 0;
-    const totalOwners = parseFloat($("totalOwners").value) || 0;
-    const joinArea = parseFloat($("joinArea").value) || 0;
-    const joinOwners = parseFloat($("joinOwners").value) || 0;
-    const yesArea = parseFloat($("yesArea").value) || 0;
-    const yesOwners = parseFloat($("yesOwners").value) || 0;
-    const type = document.querySelector('input[name="itemType"]:checked').value;
+  const fields = ["totalArea","totalOwners","joinArea","joinOwners","yesArea","yesOwners"];
+  function clearResult(){
+    $("result").style.display = "none";
+    $("verdict").textContent = "";
+  }
+  document.querySelectorAll('input').forEach(el => {
+    el.addEventListener("input", clearResult);
+    el.addEventListener("change", clearResult);
+  });
 
-    if(!totalArea || !totalOwners){
-      alert("请先填写小区专有部分总面积和业主总人数。");
+  // Convert areas into hundredths of a square metre. Keep cross products exact.
+  function readNumber(id){
+    const raw = $(id).value.trim();
+    const isArea = id.endsWith("Area");
+    if (!(isArea ? /^\d+(?:\.\d{1,2})?$/ : /^\d+$/).test(raw)) return null;
+    const [whole, fraction = ""] = raw.split(".");
+    const units = Number(isArea ? whole + fraction.padEnd(2, "0") : whole);
+    return Number.isSafeInteger(4 * units) ? units : null;
+  }
+  function calc(){
+    clearResult();
+    const values = fields.map(readNumber);
+    const bad = values.indexOf(null);
+    if (bad !== -1){
+      $(fields[bad]).focus();
+      alert("请完整填写六项非负数值。人数须为整数，面积最多两位小数。请核对输入位数。");
       return;
     }
-    if([totalArea, totalOwners, joinArea, joinOwners, yesArea, yesOwners].some(n => n < 0)){
-      alert("数值不能为负数。");
+    const [totalArea, totalOwners, joinArea, joinOwners, yesArea, yesOwners] = values;
+    const type = document.querySelector('input[name="itemType"]:checked').value;
+    if(!totalArea || !totalOwners){
+      alert("小区总面积和业主总人数必须大于零。");
+      return;
+    }
+    if ((joinArea === 0) !== (joinOwners === 0) || (yesArea === 0) !== (yesOwners === 0)){
+      alert("请核实面积与人数，其中一项为零时，另一项也应为零。");
       return;
     }
     if(yesArea > joinArea || yesOwners > joinOwners){
@@ -180,20 +205,19 @@
 
     const areaJoinRate = pct(joinArea, totalArea);
     const ownerJoinRate = pct(joinOwners, totalOwners);
-    const EPS = 1e-9;
-    const joinOk = (joinArea / totalArea) >= (2 / 3) - EPS &&
-                   (joinOwners / totalOwners) >= (2 / 3) - EPS;
-
-    const need = type === "threeQuarter" ? 0.75 : 0.5;
+    const joinOk = 3 * joinArea >= 2 * totalArea && 3 * joinOwners >= 2 * totalOwners;
+    const special = type === "threeQuarter";
+    const need = special ? 0.75 : 0.5;
     const areaYesRate = pct(yesArea, joinArea);
     const ownerYesRate = pct(yesOwners, joinOwners);
-    const yesOk = (yesArea / joinArea) >= need - EPS &&
-                  (yesOwners / joinOwners) >= need - EPS;
-
-    $("mAreaJoin").textContent = fmt(areaJoinRate) + "（需 ≥ 66.67%）";
-    $("mOwnerJoin").textContent = fmt(ownerJoinRate) + "（需 ≥ 66.67%）";
-    $("mAreaYes").textContent = fmt(areaYesRate) + "（需 ≥ " + (need*100) + "%）";
-    $("mOwnerYes").textContent = fmt(ownerYesRate) + "（需 ≥ " + (need*100) + "%）";
+    const yesOk = joinArea > 0 && joinOwners > 0 && (special
+      ? 4 * yesArea >= 3 * joinArea && 4 * yesOwners >= 3 * joinOwners
+      : 2 * yesArea > joinArea && 2 * yesOwners > joinOwners);
+    const minYes = special ? "（需 ≥ 75%）" : "（需 > 50%）";
+    $("mAreaJoin").textContent = fmt(areaJoinRate) + "（需 ≥ 2/3）";
+    $("mOwnerJoin").textContent = fmt(ownerJoinRate) + "（需 ≥ 2/3）";
+    $("mAreaYes").textContent = fmt(areaYesRate) + minYes;
+    $("mOwnerYes").textContent = fmt(ownerYesRate) + minYes;
 
     const v = $("verdict"), vs = $("verdictSub"), advice = $("advice");
     v.className = "verdict";
@@ -201,7 +225,7 @@
     if(!joinOk && !yesOk){
       v.classList.add("fail");
       v.textContent = "不通过：参与门槛未达到";
-      vs.textContent = "参与表决的面积或人数不足三分之二，本次会议不能形成有效决定。";
+      vs.textContent = "参与表决的面积或人数不足三分之二，本次表决未达到参与比例。";
       advice.textContent = "补救方向：延长投票期、组织上门送达、核实业主清册是否有遗漏或面积登记错误。不要通过修改计票口径来凑比例。";
     } else if(joinOk && !yesOk){
       v.classList.add("fail");
@@ -211,7 +235,7 @@
     } else if(!joinOk && yesOk){
       v.classList.add("fail");
       v.textContent = "不通过：参与门槛未达到";
-      vs.textContent = "同意票在参与业主中占比够，但参与人数或面积不足三分之二，会议仍不成立。";
+      vs.textContent = "同意票在参与业主中占比够，但参与人数或面积不足三分之二，参与比例仍未达到要求。";
       advice.textContent = "这是最常见的误判：只看同意票，不看参与率。必须先满足参与门槛。";
     } else {
       v.classList.add("pass");

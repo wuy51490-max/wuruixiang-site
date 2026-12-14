@@ -51,17 +51,73 @@
       });
     };
 
+    const index = window.articleSearchIndex;
+    const related = document.querySelector('#relatedResults');
+    const links = document.querySelector('#relatedLinks');
+    const normal = text => text.normalize('NFKC').toLowerCase().replace(/[，,。？?！!、：:“”‘’]/gu, '');
+    // Each space-separated term must match. Long spoken queries can contain a known phrase.
+    const score = (title, aliases, terms) => {
+      let rank = 0;
+      for (const term of terms) {
+        if (title === term) rank += 100;
+        else if (aliases.includes(term)) rank += 80;
+        else if (title.includes(term)) rank += 50;
+        else if (aliases.some(alias => alias.includes(term))) rank += 20;
+        else {
+          const length = Math.max(0, ...aliases.map(alias => term.includes(alias) ? alias.length : 0));
+          if (length < 2) return 0;
+          rank += length;
+        }
+      }
+      return rank;
+    };
+
+    const showRelated = terms => {
+      if (!related || !links) return 0;
+      links.replaceChildren();
+      related.hidden = true;
+      if (!index || !terms.length) return 0;
+      const hits = [];
+      for (const [href, kind, title, category, aliases] of index.rows) {
+        if (topic && topic !== category) continue;
+        const rank = score(normal(title), aliases, terms);
+        if (rank) hits.push({href, kind, title, rank});
+      }
+      hits.sort((a, b) => b.rank - a.rank);
+      let parent = links;
+      hits.forEach(({href, kind, title}, position) => {
+        if (position === 5) {
+          parent = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = `其余 ${hits.length - position} 条相关内容`;
+          parent.append(summary);
+          links.append(parent);
+        }
+        const link = document.createElement('a');
+        const label = document.createElement('small');
+        label.textContent = kind;
+        link.href = href;
+        link.append(label, title);
+        parent.append(link);
+      });
+      related.hidden = !hits.length;
+      return hits.length;
+    };
+
     const filter = () => {
-      const words = search.value.trim().toLocaleLowerCase('zh-CN').split(/\s+/).filter(Boolean);
+      const words = normal(search.value).trim().split(/\s+/).filter(Boolean);
+      const matches = showRelated(words);
       let visible = 0;
       cards.forEach(card => {
-        const haystack = card.textContent.toLocaleLowerCase('zh-CN');
+        const aliases = index?.cards[card.getAttribute('href')] ?? [];
         const matchesTopic = !topic || card.dataset.topic === topic;
-        card.hidden = !matchesTopic || !words.every(word => haystack.includes(word));
+        card.hidden = !matchesTopic || (words.length > 0 && !score(normal(card.textContent), aliases, words));
         if (!card.hidden) visible += 1;
       });
-      count.textContent = words.length || topic ? `找到 ${visible} 篇文章` : `全部文章 · ${cards.length} 篇`;
-      empty.hidden = visible > 0;
+      count.textContent = matches
+        ? (visible ? `${visible} 篇文章 · ${matches} 条相关内容` : `找到 ${matches} 条相关内容`)
+        : words.length || topic ? `找到 ${visible} 篇文章` : `全部文章 · ${cards.length} 篇`;
+      empty.hidden = visible + matches > 0;
     };
     if (topics && filters.length) {
       topics.hidden = false;
@@ -70,7 +126,20 @@
         filter();
       }));
     }
-    search.addEventListener('input', filter);
+    search.addEventListener('input', event => { if (!event.isComposing) filter(); });
+    search.addEventListener('compositionend', filter);
+    search.addEventListener('keydown', event => {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key === 'Escape' && search.value) {
+        event.preventDefault();
+        search.value = '';
+        filter();
+      } else if (event.key === 'Enter' && search.value.trim()) {
+        event.preventDefault();
+        const first = links?.querySelector('a') ?? cards.find(card => !card.hidden);
+        first?.focus();
+      }
+    });
     document.querySelector('#clearSearch')?.addEventListener('click', () => {
       search.value = '';
       setTopic('');
