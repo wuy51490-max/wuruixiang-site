@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>换物业程序自检 20 项｜广州业委会</title>
-<meta content="换物业程序自检20项，覆盖决策前、表决、解聘、交接四个阶段，逐项提示法律后果和补救动作，生成风险清单和最先要补的三件事。" name="description"/>
+<title>广州换物业程序自检 20 项｜表决、解聘与交接｜吴瑞祥律师</title>
+<meta content="广州业委会换物业如何核对表决比例、解聘通知与退场交接？吴瑞祥律师整理20项自检，可查看待补材料并下载记录。" name="description"/>
 <link href="https://wuruixiang.com/tools/huanwuye-checklist.html" rel="canonical"/>
 <style>
   :root{
@@ -27,7 +27,19 @@
   .q b{color:var(--muted);font-weight:400;margin-right:6px}
   .opts{display:flex;gap:8px;flex-wrap:wrap}
   .opts label{flex:1;min-width:88px;text-align:center;padding:7px 10px;border:1px solid var(--line);border-radius:3px;font-size:14px;cursor:pointer;background:#fff}
-  .opts input{display:none}
+  .opts label{position:relative;min-height:44px;display:flex;justify-content:center;align-items:center}
+  .opts input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+  .opts label:has(input:focus-visible){outline:3px solid #1a4f7a;outline-offset:3px}
+  .opts label:has(input[value=na]:checked){background:#e8edf3;border-color:#34566d}
+  .links a + a{margin-left:10px}
+  .item,.result,.q{scroll-margin-top:74px}
+  .item:has([value=na]) .opts{display:grid;grid-template-columns:repeat(4,1fr)}
+  @media(max-width:480px){.item:has([value=na]) .opts{grid-template-columns:repeat(2,1fr)}.opts label{min-width:0;padding-inline:3px}}
+  .author{margin-top:12px}.links{font-size:15px;line-height:2;margin:8px 0}
+  a{color:#1a4f7a;text-underline-offset:3px}
+  #download{font-size:15px;background:#fff;color:#1a4f7a;border:1px solid #1a4f7a;margin-top:14px}
+  #notice{font-size:14px;color:#604715}
+  #notice:empty{display:none}
   .opts input:checked + span{font-weight:700}
   .opts label:has(input[value="yes"]:checked){border-color:var(--green);background:#eef6f1;color:var(--green)}
   .opts label:has(input[value="no"]:checked){border-color:var(--red);background:#fbeeee;color:var(--red)}
@@ -46,6 +58,26 @@
   footer{margin-top:34px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
   @media print{.bar,.opts,button{display:none}.explain{display:block!important}}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "广州换物业程序自检 20 项",
+  "url": "https://wuruixiang.com/tools/huanwuye-checklist.html",
+  "description": "广州业委会换物业如何核对表决比例、解聘通知与退场交接？吴瑞祥律师整理20项自检，可查看待补材料并下载记录。",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "@id": "https://wuruixiang.com/#wuruixiang",
+    "name": "吴瑞祥",
+    "url": "https://wuruixiang.com/yeweihui-zhinan/author.html"
+  },
+  "citation": [
+    "https://www.court.gov.cn/zixun/xiangqing/233181.html",
+    "https://www.rd.gz.cn/zyfb/cwhgg/content/post_254103.html"
+  ]
+}
+</script>
 </head>
 <body>
 <div style="max-width:820px;margin:0 auto;padding:16px 18px 0;font-size:13px;color:#5b6675;"><a href="../" style="color:#1a4f7a;text-decoration:none;">首页</a><span style="margin:0 6px;">/</span><a href="../yeweihui-legal-service.html" style="color:#1a4f7a;text-decoration:none;">广州业委会法律服务</a><span style="margin:0 6px;">/</span><span>换物业程序自检20项</span></div>
@@ -53,7 +85,10 @@
 
 <header>
   <h1>换物业程序自检 20 项</h1>
-  <p class="sub">按广州现行规则编排。做完一遍，你就知道卡在哪一步、先补哪一件。</p>
+  <p class="sub">广州业委会准备换物业，先核对表决、通知和交接材料。选择“没做”或“不确定”可查看补充步骤，答完可下载清单。</p>
+  <p class="sub author"><a href="../yeweihui-zhinan/author.html#practice">吴瑞祥律师</a> · 广东观象律师事务所</p>
+  <p class="links"><a href="vote-threshold-calculator.html">核对表决比例</a>　<a href="../yeweihui-zhinan/switching.html#switch-03">老物业不走怎么办</a>　<a href="../yeweihui-zhinan/switching.html#handover-record">下载交接缺项记录</a></p>
+  <p class="sub">选择只在当前页面处理，无需填写姓名、电话或小区名称。</p>
 </header>
 
 <div class="bar">
@@ -68,288 +103,290 @@
 <h2>一、决策前</h2>
 
 <div class="item" data-stage="决策前">
-  <p class="q"><b>01</b>是否已取得业主清册和专有部分面积清册，并核对到户？</p>
-  <div class="opts">
+  <p class="q" id="question-1"><b>01</b>会议组织者是否已核对业主清册、业主总人数及专有部分面积？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-1" aria-describedby="explain-1">
     <label><input type="radio" name="q1" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q1" value="no"><span>没做</span></label>
     <label><input type="radio" name="q1" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：表决基数是错的，后面算出什么比例都不成立，决议容易被撤销。</p>
-    <p class="fix">补救：向街道办或区房屋行政主管部门调取业主清册，面积按不动产登记簿、实测面积、买卖合同三层口径核定。</p>
-    <p>依据：《广州市物业管理条例》第二十八条。</p>
+  <div class="explain" id="explain-1">
+    <p class="risk">一人多套房等情况会影响人数。直接按户数计票，参与比例和同意比例都可能算错。</p>
+    <p class="fix">建议先做这一步　由会议组织者向区房屋行政主管部门申请查询业主清册并保密。按登记簿核面积，未登记看实测，尚未实测看买卖合同。同一买受人有多个专有部分的，人数按一人算。</p>
+    <p>核对依据　广州条例第二十六条、第二十八条、第二十九条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="决策前">
-  <p class="q"><b>02</b>是否已确认现有物业服务合同的到期日、通知期限和违约条款？</p>
-  <div class="opts">
+  <p class="q" id="question-2"><b>02</b>是否已核对原合同到期日、通知条款及届满后实际服务情况？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-2" aria-describedby="explain-2">
     <label><input type="radio" name="q2" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q2" value="no"><span>没做</span></label>
     <label><input type="radio" name="q2" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：可能错过通知期限，或触发违约赔偿。</p>
-    <p class="fix">补救：调取合同原件，核对期限、解约条件、违约金和交接条款。</p>
-    <p>依据：《中华人民共和国民法典》第九百四十六条、第九百四十七条。</p>
+  <div class="explain" id="explain-2">
+    <p class="risk">到期另聘、提前解聘与解除不定期合同的通知依据可能不同。</p>
+    <p class="fix">建议先做这一步　把合同、补充协议、续聘或另聘决定、届满后的服务记录放在一起，列出关键日期。</p>
+    <p>核对依据　民法典第九百四十六条至第九百四十八条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="决策前">
-  <p class="q"><b>03</b>是否确认小区现在适用的是前期物业服务合同，还是业主大会签订的物业服务合同？</p>
-  <div class="opts">
+  <p class="q" id="question-3"><b>03</b>是否查明签约主体、是否属于前期物业服务、合同期限有无变化？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-3" aria-describedby="explain-3">
     <label><input type="radio" name="q3" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q3" value="no"><span>没做</span></label>
     <label><input type="radio" name="q3" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：解聘依据和程序起点不同，前期合同在业主大会选聘新物业并签订合同后终止。</p>
-    <p class="fix">补救：查合同的签约主体和期限；新合同生效时，前期合同即终止。</p>
-    <p>依据：《广州市物业管理条例》第七十七条。</p>
+  <div class="explain" id="explain-3">
+    <p class="risk">只看入住年数或新合同签字日，可能误判原合同的终止时间。</p>
+    <p class="fix">建议先做这一步　查清签约主体、原期限和新合同生效日。建设单位依法订立的前期合同尚未到期，业委会或业主与新物业服务人订立的合同生效时，前期合同终止。</p>
+    <p>核对依据　民法典第九百四十条、第九百四十八条及广州条例第七十七条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="决策前">
-  <p class="q"><b>04</b>是否已核查公共收益、维修资金、共有资金的账目和余额？</p>
-  <div class="opts">
+  <p class="q" id="question-4"><b>04</b>是否已核查公共收益、维修资金、共有资金的账目和余额？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-4" aria-describedby="explain-4">
     <label><input type="radio" name="q4" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q4" value="no"><span>没做</span></label>
     <label><input type="radio" name="q4" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：交接时最容易被带走或说不清的，就是这笔钱。</p>
-    <p class="fix">补救：书面要求物业公开共有部分经营与收益情况，并向业主大会、业委会报告；同步调取专户流水。</p>
-    <p>依据：《中华人民共和国民法典》第九百四十三条、第二百八十二条。</p>
+  <div class="explain" id="explain-4">
+    <p class="risk">没有基准日和逐笔记录，交接时难以区分应收、实收和未移交款。</p>
+    <p class="fix">建议先做这一步　按资金类别分开对账，记录统计期间、收支、余额和凭证缺口。先核对共有部分经营收支公示，再由有权主体按规定查验对应材料。</p>
+    <p>核对依据　民法典第二百八十二条、第九百四十三条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="决策前">
-  <p class="q"><b>05</b>是否已确定新物业的选聘方式、评审规则和评分标准，并提前公示？</p>
-  <div class="opts">
+  <p class="q" id="question-5"><b>05</b>选聘方案、议题和表决规则是否已按要求提前公示并听取意见？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-5" aria-describedby="explain-5">
     <label><input type="radio" name="q5" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q5" value="no"><span>没做</span></label>
     <label><input type="radio" name="q5" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：评审规则临时改，最容易被人告暗箱操作。</p>
-    <p class="fix">补救：先由业委会会议表决通过选聘方案和评分表，再发布公告，规则定了不再改。</p>
-    <p>依据：《中华人民共和国民法典》第二百七十八条；《广州市物业管理条例》第二十二条、第七十六条。</p>
+  <div class="explain" id="explain-5">
+    <p class="risk">临时更换评分标准或表决规则，业主可能无法按相同条件判断。</p>
+    <p class="fix">建议先做这一步　一般应在会前30日公示会议事项，公示不少于15日。核对通知、议题、表决规则和意见处理记录。重大事故或紧急事件召开的临时会议另核法定条件。</p>
+    <p>核对依据　广州条例第二十二条、第二十七条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="决策前">
-  <p class="q"><b>06</b>是否评估过提前解聘可能给原物业造成的损失和赔偿风险？</p>
-  <div class="opts">
+  <p class="q" id="question-6"><b>06</b>如果准备提前解聘，是否评估过原物业可能主张的损失？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-6" aria-describedby="explain-6">
     <label><input type="radio" name="q6" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q6" value="no"><span>没做</span></label>
     <label><input type="radio" name="q6" value="unknown"><span>不确定</span></label>
+    <label><input type="radio" name="q6" value="na"><span>不涉及</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：依法解聘造成物业损失的，除不可归责于业主的事由外，业主需要赔偿。</p>
-    <p class="fix">补救：把解聘理由固定为服务不达标、合同到期不续聘等有证据支撑的事由，并保留催告记录。</p>
-    <p>依据：《中华人民共和国民法典》第九百四十六条第二款。</p>
+  <div class="explain" id="explain-6">
+    <p class="risk">即使解聘决定依法作出，也仍需核对是否因解除造成损失，以及事由能否归责于业主。</p>
+    <p class="fix">建议先做这一步　对照解除理由和损失材料，保留服务记录、整改通知和回复。合同正常到期且不涉及提前解聘时，可选“不涉及”。</p>
+    <p>核对依据　民法典第九百四十六条第二款。</p>
   </div>
 </div>
 
 <h2>二、表决与授权</h2>
 
 <div class="item" data-stage="表决">
-  <p class="q"><b>07</b>解聘原物业和选聘新物业，是否分别作为独立议题表决？</p>
-  <div class="opts">
+  <p class="q" id="question-7"><b>07</b>业主能否对解聘原物业和选聘新物业分别表达意见？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-7" aria-describedby="explain-7">
     <label><input type="radio" name="q7" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q7" value="no"><span>没做</span></label>
     <label><input type="radio" name="q7" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：捆在一个议题里，业主没法分别表达意见，决议容易被认定程序违法。</p>
-    <p class="fix">补救：重新设计议题，解聘、选聘、授权签约分开列。</p>
-    <p>依据：《中华人民共和国民法典》第二百七十八条第一款第四项。</p>
+  <div class="explain" id="explain-7">
+    <p class="risk">合并为一个选项可能使业主无法表明对两件事的不同选择。</p>
+    <p class="fix">建议先做这一步　分别列出解聘、选聘的对象、条件和表决结果。业主共同决定的事项不得交由业委会或物管会代为决定。</p>
+    <p>核对依据　民法典第二百七十八条及广州条例第二十二条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="表决">
-  <p class="q"><b>08</b>参与表决的专有部分面积和业主人数，是否都达到各自总数的三分之二（含本数）？</p>
-  <div class="opts">
-    <label><input type="radio" name="q8" value="yes"><span>已做</span></label>
-    <label><input type="radio" name="q8" value="no"><span>没做</span></label>
+  <p class="q" id="question-8"><b>08</b>参与表决的专有部分面积和业主人数，是否都达到各自总数的三分之二（含本数）？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-8" aria-describedby="explain-8">
+    <label><input type="radio" name="q8" value="yes"><span>达标</span></label>
+    <label><input type="radio" name="q8" value="no"><span>未达标</span></label>
     <label><input type="radio" name="q8" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：参与门槛不够，会议不成立，同意票再多也无效。</p>
-    <p class="fix">补救：用计算器核对；不够就延长投票期、上门送达、核实清册，不要改计票口径。</p>
-    <p>依据：《中华人民共和国民法典》第二百七十八条第二款；《广州市物业管理条例》第二十二条第二款。</p>
+  <div class="explain" id="explain-8">
+    <p class="risk">参与面积或参与人数有一项低于三分之二，就未达到法定参与门槛。</p>
+    <p class="fix">建议先做这一步　分别用参与面积和参与人数除以对应总数。恰好三分之二达标。比例不足时先核对清册、票据和议事规则，再依法处理。</p>
+    <p>核对依据　民法典第二百七十八条及广州条例第二十二条、第二十八条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="表决">
-  <p class="q"><b>09</b>同意票的面积和人数，是否分别超过参与表决面积和人数的一半（不含本数）？</p>
-  <div class="opts">
-    <label><input type="radio" name="q9" value="yes"><span>已做</span></label>
-    <label><input type="radio" name="q9" value="no"><span>没做</span></label>
+  <p class="q" id="question-9"><b>09</b>同意票的面积和人数，是否分别超过参与表决面积和人数的一半（不含本数）？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-9" aria-describedby="explain-9">
+    <label><input type="radio" name="q9" value="yes"><span>达标</span></label>
+    <label><input type="radio" name="q9" value="no"><span>未达标</span></label>
     <label><input type="radio" name="q9" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：选聘解聘属于过半数事项，不是全体业主的过半数。</p>
-    <p class="fix">补救：按参与表决的基数算，未投票的不计入已表决票。</p>
-    <p>依据：《中华人民共和国民法典》第二百七十八条第二款。</p>
+  <div class="explain" id="explain-9">
+    <p class="risk">解聘、选聘的同意面积或人数恰好为参与的一半，均未达到过半要求。</p>
+    <p class="fix">建议先做这一步　同意面积和人数分别与实际参与的面积和人数比较。明确弃权计入参与，不计入同意。未表态不能当作同意。</p>
+    <p>核对依据　民法典第二百七十八条及广州条例第二十二条、第三十条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="表决">
-  <p class="q"><b>10</b>投票方式是否符合本小区议事规则，电子投票是否使用官方平台？</p>
-  <div class="opts">
+  <p class="q" id="question-10"><b>10</b>投票方式、监票和计票安排是否符合广州规定及本小区议事规则？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-10" aria-describedby="explain-10">
     <label><input type="radio" name="q10" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q10" value="no"><span>没做</span></label>
     <label><input type="radio" name="q10" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：用微信群接龙、纸质表代替正式投票，容易被质疑真实性。</p>
-    <p class="fix">补救：优先使用广州物业管理服务平台电子投票；书面征求意见的，逐户签收并留档。</p>
-    <p>依据：《广州市物业管理条例》第三十一条及本小区议事规则。</p>
+  <div class="explain" id="explain-10">
+    <p class="risk">电子投票、书面征求意见、集体讨论的程序不同。群内接龙难以直接核实身份、面积和投票意见。</p>
+    <p class="fix">建议先做这一步　广州优先采用本市业主决策电子投票系统。书面征求意见或集体讨论时，组织者须邀请不少于五名业主担任监票人、计票人，并核对回避要求。</p>
+    <p>核对依据　广州条例第三十条至第三十二条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="表决">
-  <p class="q"><b>11</b>表决票、计票记录、公示照片和异议处理记录是否完整存档？</p>
-  <div class="opts">
+  <p class="q" id="question-11"><b>11</b>表决票、计票记录、公示照片和异议处理记录是否完整存档？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-11" aria-describedby="explain-11">
     <label><input type="radio" name="q11" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q11" value="no"><span>没做</span></label>
     <label><input type="radio" name="q11" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：一旦有人起诉撤销决议，你拿不出证据。</p>
-    <p class="fix">补救：纸质票原件封存，电子投票导出数据，公示拍照带时间和地点，异议逐件书面答复。</p>
-    <p>依据：《广州市物业管理条例》第二十四条、第二十五条。</p>
+  <div class="explain" id="explain-11">
+    <p class="risk">票据、统计过程和异议记录不全，难以复核争议票或说明计票依据。</p>
+    <p class="fix">建议先做这一步　分别保存投票、计票、公示和异议处理记录。书面征求意见时，组织者应在结果公示前将选票、表决票交镇政府或街道办临时保管。</p>
+    <p>核对依据　广州条例第三十二条至第三十四条。</p>
   </div>
 </div>
 
 <h2>三、解聘与通知</h2>
 
 <div class="item" data-stage="解聘">
-  <p class="q"><b>12</b>是否已提前六十日书面通知原物业解聘，或按合同约定的期限通知？</p>
-  <div class="opts">
+  <p class="q" id="question-12"><b>12</b>是否按适用的合同类型，核对并完成向原物业发出的书面通知？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-12" aria-describedby="explain-12">
     <label><input type="radio" name="q12" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q12" value="no"><span>没做</span></label>
     <label><input type="radio" name="q12" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：通知期限不足，解聘可能被认定违约。</p>
-    <p class="fix">补救：按合同约定优先；合同没约定的，提前六十日书面通知，从送达之日起算。</p>
-    <p>依据：《中华人民共和国民法典》第九百四十六条第一款。</p>
+  <div class="explain" id="explain-12">
+    <p class="risk">直接套用同一期限，可能混淆业主解聘、物业不续聘和不定期合同解除。</p>
+    <p class="fix">建议先做这一步　业主依法决定解聘，一般提前60日书面通知，合同另约通知期限的从约定。解除不定期合同应提前60日书面通知。物业一方到期不续聘另按第九百四十七条核对。</p>
+    <p>核对依据　民法典第九百四十六条至第九百四十八条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="解聘">
-  <p class="q"><b>13</b>解聘通知的送达凭证是否留存？</p>
-  <div class="opts">
+  <p class="q" id="question-13"><b>13</b>解聘通知的送达凭证是否留存？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-13" aria-describedby="explain-13">
     <label><input type="radio" name="q13" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q13" value="no"><span>没做</span></label>
     <label><input type="radio" name="q13" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：对方否认收到，通知期限无法证明。</p>
-    <p class="fix">补救：EMS 寄送并写明文件名称，保留回执和投递查询记录；必要时公证送达。</p>
-    <p>依据：民事诉讼证据规则。</p>
+  <div class="explain" id="explain-13">
+    <p class="risk">通知对象、内容或到达时间有争议时，单独一张寄件凭据可能无法说明完整情况。</p>
+    <p class="fix">建议先做这一步　核对约定的送达地址和方式，将通知全文、寄件清单、投递轨迹和签收或退件情况一并归档。</p>
+    <p>核对依据　民法典第九百四十六条、第九百四十八条，另核合同送达条款。</p>
   </div>
 </div>
 
 <div class="item" data-stage="解聘">
-  <p class="q"><b>14</b>解聘和选聘结果是否已在小区显著位置向全体业主公告？</p>
-  <div class="opts">
+  <p class="q" id="question-14"><b>14</b>表决结果是否按时公示，并核对异议处理情况与生效日期？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-14" aria-describedby="explain-14">
     <label><input type="radio" name="q14" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q14" value="no"><span>没做</span></label>
     <label><input type="radio" name="q14" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：业主不知情，后续收费和交接都会被质疑。</p>
-    <p class="fix">补救：公告栏、业主群、公众号同步发布，拍照留档并注明日期。</p>
-    <p>依据：《广州市物业管理条例》第二十四条、第二十五条。</p>
+  <div class="explain" id="explain-14">
+    <p class="risk">计票完成不等于结果已经生效。不同表决方式的公示期也不同。</p>
+    <p class="fix">建议先做这一步　自结果产生之日起7日内公示。集体讨论、电子投票公示15日，书面征求意见公示30日。公示期满无异议或异议不成立的，结果自期满次日起生效。</p>
+    <p>核对依据　广州条例第三十三条、第三十四条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="解聘">
-  <p class="q"><b>15</b>新物业服务合同的条款、收费标准和收费方式，是否已谈定并公示？</p>
-  <div class="opts">
+  <p class="q" id="question-15"><b>15</b>是否已核对新合同的授权、服务标准、费用和交接条款？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-15" aria-describedby="explain-15">
     <label><input type="radio" name="q15" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q15" value="no"><span>没做</span></label>
     <label><input type="radio" name="q15" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：签了合同才发现涨价，业主会追究业委会责任。</p>
-    <p class="fix">补救：合同采用书面形式，服务事项、质量标准、收费标准、维修费用、违约责任逐项写清；合同订立后十五日内由物业服务人在市物业管理信息平台填报。</p>
-    <p>依据：《广州市物业管理条例》第七十六条、第七十七条。</p>
+  <div class="explain" id="explain-15">
+    <p class="risk">合同和表决方案不一致，可能引发收费和履约争议。</p>
+    <p class="fix">建议先做这一步　核对业主决定和书面合同，逐项检查服务、收费、期限、交接与违约条款。物业服务人应在合同订立之日起15日内填报合同信息。</p>
+    <p>核对依据　广州条例第二十二条、第七十六条、第七十七条。</p>
   </div>
 </div>
 
 <h2>四、交接与接管</h2>
 
 <div class="item" data-stage="交接">
-  <p class="q"><b>16</b>是否已与原物业约定退出物业服务区域和移交的具体时间？</p>
-  <div class="opts">
+  <p class="q" id="question-16"><b>16</b>是否已核对原合同终止日、约定退出期限和交接日期？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-16" aria-describedby="explain-16">
     <label><input type="radio" name="q16" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q16" value="no"><span>没做</span></label>
     <label><input type="radio" name="q16" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：合同终止后十五日内必须退出，拖下去容易变成既成事实。</p>
-    <p class="fix">补救：书面确定交接日期，形成交接清单，双方签字。</p>
-    <p>依据：《中华人民共和国民法典》第九百四十九条；《广州市物业管理条例》第七十八条。</p>
+  <div class="explain" id="explain-16">
+    <p class="risk">只看交接通知日期，容易漏掉合同中的期限约定。</p>
+    <p class="fix">建议先做这一步　在广州先查约定的退出期限。未约定的，按合同终止之日起15日内核对退出和移交情况。书面列明终止日、期限依据、接收人、交接时间和地点。</p>
+    <p>核对依据　民法典第九百四十九条及广州条例第七十八条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="交接">
-  <p class="q"><b>17</b>移交清单是否覆盖八类资料财物：承接查验资料、业主清册、共用部位和设施设备、维修改造技术资料、业主共有的固定设施设备、共有资金、酬金制预收资金和财务资料、其他财物？</p>
-  <div class="opts">
+  <p class="q" id="question-17"><b>17</b>移交清单是否覆盖八类资料财物：承接查验资料、业主清册、共用部位和设施设备、维修改造技术资料、业主共有的固定设施设备、共有资金、酬金制预收资金和财务资料、其他财物？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-17" aria-describedby="explain-17">
     <label><input type="radio" name="q17" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q17" value="no"><span>没做</span></label>
     <label><input type="radio" name="q17" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：最常见的是账目和公共收益被带走，事后再追很难。</p>
-    <p class="fix">补救：按八类逐项列清单，缺一项写一项，交接时当场核对。</p>
-    <p>依据：《广州市物业管理条例》第七十八条第一款。</p>
+  <div class="explain" id="explain-17">
+    <p class="risk">只签总交接表，容易遗漏账册、共有资金和设备档案。</p>
+    <p class="fix">建议先做这一步　逐类记录应交、已交、缺项和保管人。酬金制另核预收的物业服务资金及服务期间的财务资料。</p>
+    <p>核对依据　广州条例第七十八条第一款。</p>
   </div>
 </div>
 
 <div class="item" data-stage="交接">
-  <p class="q"><b>18</b>是否已组织共用部位、共用设施设备查验，并与新物业签订物业验收协议？</p>
-  <div class="opts">
+  <p class="q" id="question-18"><b>18</b>是否已组织共用部位、共用设施设备查验，并与新物业签订物业验收协议？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-18" aria-describedby="explain-18">
     <label><input type="radio" name="q18" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q18" value="no"><span>没做</span></label>
     <label><input type="radio" name="q18" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：电梯、消防、监控的隐患会在新物业进场后变成业主的责任。</p>
-    <p class="fix">补救：逐项查验并拍照，问题清单作为验收协议附件，明确整改责任和期限。</p>
-    <p>依据：《广州市物业管理条例》第七十八条第三款。</p>
+  <div class="explain" id="explain-18">
+    <p class="risk">设施状态和遗留故障没有记录，后续难以查清形成时间及维修责任。</p>
+    <p class="fix">建议先做这一步　由业委会、决定自行管理的业主或其指定的人与新物业共同查验，签订物业验收协议，附缺陷记录和整改安排。</p>
+    <p>核对依据　广州条例第七十八条第三款。</p>
   </div>
 </div>
 
 <div class="item" data-stage="交接">
-  <p class="q"><b>19</b>原物业拒不退出或拒不移交的，是否已向街道办、区房屋行政主管部门报告并请求公安协助？</p>
-  <div class="opts">
+  <p class="q" id="question-19"><b>19</b>若原物业拒退或拒交，是否已记录缺项并评估报告、协助途径？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-19" aria-describedby="explain-19">
     <label><input type="radio" name="q19" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q19" value="no"><span>没做</span></label>
     <label><input type="radio" name="q19" value="unknown"><span>不确定</span></label>
+    <label><input type="radio" name="q19" value="na"><span>不涉及</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：只靠业委会自己堵门、贴告示，容易激化冲突还可能违法。</p>
-    <p class="fix">补救：书面报告并保留回执；拒不移交的，业主可以不支付合同终止后的物业费；主管部门可责令退出并罚款。</p>
-    <p>依据：《广州市物业管理条例》第七十九条、第一百零四条。</p>
+  <div class="explain" id="explain-19">
+    <p class="risk">缺少交接通知、到场记录和缺项证据，难以区分拒不移交与依法过渡服务。</p>
+    <p class="fix">建议先做这一步　业委会、物管会或居委会可以向镇政府、街道办、区房屋行政主管部门报告，并向辖区公安机关请求协助。记录缺项及回执。没有拒退拒交情形可选“不涉及”。</p>
+    <p>核对依据　民法典第九百四十九条及广州条例第七十九条。</p>
   </div>
 </div>
 
 <div class="item" data-stage="交接">
-  <p class="q"><b>20</b>新物业接管前的空档期，服务是否已安排？</p>
-  <div class="opts">
+  <p class="q" id="question-20"><b>20</b>新物业接管前，是否已明确由谁提供服务并核对收费依据？</p>
+  <div class="opts" role="radiogroup" aria-labelledby="question-20" aria-describedby="explain-20">
     <label><input type="radio" name="q20" value="yes"><span>已做</span></label>
     <label><input type="radio" name="q20" value="no"><span>没做</span></label>
     <label><input type="radio" name="q20" value="unknown"><span>不确定</span></label>
   </div>
-  <div class="explain">
-    <p class="risk">没做：保安保洁停摆，电梯消防无人管，出事是全体业主承担。</p>
-    <p class="fix">补救：接管前原物业应当继续服务；业主大会决定拒绝其继续服务的，由街道办会同区房屋行政主管部门确定临时物业服务人，期限一般不超过六个月。</p>
-    <p>依据：《中华人民共和国民法典》第九百五十条；《广州市物业管理条例》第八十条。</p>
+  <div class="explain" id="explain-20">
+    <p class="risk">保安、保洁、设备运行可能中断。临时服务费用和事故责任需要分别判断。</p>
+    <p class="fix">建议先做这一步　接管前原物业应继续处理服务事项，可就依法提供的过渡服务请求付费。若业主大会拒绝其继续服务或原物业已无法服务，由镇政府、街道办会同区房屋行政主管部门确定临时服务人。临时服务一般不超过6个月，费用由全体业主承担。拒退拒交须另核。</p>
+    <p>核对依据　民法典第九百四十九条、第九百五十条及广州条例第七十九条、第八十条。</p>
   </div>
 </div>
 
@@ -357,14 +394,20 @@
 
 <button id="calc" type="button">生成自检结果</button>
 
-<div class="result" id="result">
+<p id="notice" role="status"></p>
+<div class="result" id="result" tabindex="-1" aria-labelledby="verdict">
   <p class="verdict" id="verdict"></p>
   <p id="summary"></p>
-  <h3 style="font-size:16px;margin:18px 0 6px">最该先补的三件事</h3>
+  <p class="links" id="actionLinks" hidden>
+    <a id="checkVote" href="vote-threshold-calculator.html" hidden>去计算表决比例</a>
+    <a id="checkHandover" href="../yeweihui-zhinan/switching.html#handover-record" hidden>查交接记录示例</a>
+  </p>
+  <h3 style="font-size:16px;margin:18px 0 6px"><span id="todoTitle">优先核对</span></h3>
   <ol class="list" id="todo"></ol>
+  <button id="download" type="button">下载 20 项自检记录（TXT）</button>
   <section aria-label="换物业交接咨询">
     <h3 style="font-size:16px;margin:18px 0 6px">已经表决，原物业还没退场或交账？</h3>
-    <p>咨询时先说明交接卡在哪里。已有表决记录、通知送达凭证和交接清单的，可以一并整理。</p>
+    <p>吴瑞祥律师曾全程参与广州黄埔区一个住宅小区更换物业服务企业。咨询交接争议时，可先说明合同终止日、何时通知对方和哪些材料仍未移交。<a href="../yeweihui-zhinan/author.html#practice">查看项目经历</a> · <a href="../yeweihui-legal-service.html#handover">第一次咨询带什么</a></p>
     <p><a href="tel:18148729000">拨打吴瑞祥律师电话</a> · <a href="https://www.guanxianglawyer.com/nd.jsp?id=139">查看换物业与交接专项服务</a></p>
   </section>
   <p style="font-size:13px;color:var(--muted);margin-top:16px">
@@ -374,7 +417,7 @@
 
 <footer>
   吴瑞祥律师 · 广东观象律师事务所 · 执业证号 14401201810066196 · 只服务业主方<br>
-  法律依据：《中华人民共和国民法典》第二百七十八条、第九百四十三条、第九百四十六条至第九百五十条；《广州市物业管理条例》第二十二条、第二十四条、第二十五条、第二十八条、第三十一条、第七十六条至第八十条、第一百零四条。
+  <a href="https://www.court.gov.cn/zixun/xiangqing/233181.html">《中华人民共和国民法典》</a>第278、282、940、943、946至950条 · <a href="https://www.rd.gz.cn/zyfb/cwhgg/content/post_254103.html">《广州市物业管理条例》</a>第22、26至34、76至80条。
 </footer>
 
 </div>
@@ -384,6 +427,20 @@
   const form = document.getElementById("form");
   const items = Array.from(document.querySelectorAll(".item"));
   const total = items.length;
+  const notice = document.getElementById("notice");
+  const result = document.getElementById("result");
+  let report = "";
+  document.getElementById("download").addEventListener("click", () => {
+    if(!report || result.style.display !== "block") return;
+    const file = URL.createObjectURL(new Blob(["\uFEFF",report],{type:"text/plain;charset=utf-8"}));
+    const a = document.createElement("a");
+    a.href = file;
+    a.download = "广州换物业自检记录.txt";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(file),30000);
+  });
 
   function updateProgress(){
     let answered = 0;
@@ -391,77 +448,110 @@
       if(it.querySelector('input[type=radio]:checked')) answered++;
       const ex = it.querySelector(".explain");
       const checked = it.querySelector('input[type=radio]:checked');
-      ex.classList.toggle("show", !!checked && checked.value !== "yes");
+      ex.classList.toggle("show", !!checked && ["no","unknown"].includes(checked.value));
     });
     document.getElementById("count").textContent = "已答 " + answered + " / " + total;
     document.getElementById("bar").style.width = (answered / total * 100) + "%";
   }
 
-  form.addEventListener("change", updateProgress);
+  form.addEventListener("change", function(){
+    updateProgress();
+    notice.textContent = report ? "选项已更新，请重新生成自检结果。" : "";
+    result.style.display = "none";
+    report = "";
+    document.getElementById("verdict").textContent = "";
+    document.getElementById("summary").textContent = "";
+    document.getElementById("todo").replaceChildren();
+  });
 
   document.getElementById("calc").addEventListener("click", function(){
     const missing = items.filter(it => !it.querySelector('input[type=radio]:checked'));
     if(missing.length){
-      alert("还有 " + missing.length + " 项没有作答。不确定的可以选「不确定」，但不能空着。");
+      notice.textContent = "还有 " + missing.length + " 项未选，已定位到第一项。";
+      const first = missing[0];
+      first.scrollIntoView({block:"center"});
+      first.querySelector("input").focus({preventScroll:true});
       return;
     }
-
-    const stageWeight = {"决策前":0, "表决":1, "解聘":2, "交接":3};
-    let noList = [], unknownList = [], yesCount = 0;
-
-    items.forEach((it, idx) => {
-      const v = it.querySelector('input[type=radio]:checked').value;
-      const text = it.querySelector(".q").textContent.replace(/^\s*\d+\s*/, "").trim();
-      const rec = { idx, stage: it.dataset.stage, text, v };
-      if(v === "yes") yesCount++;
-      else if(v === "no") noList.push(rec);
-      else unknownList.push(rec);
-    });
-
-    const problems = noList.length + unknownList.length;
+    notice.textContent = "";
+    const labels = {yes:"已确认",no:"需处理",unknown:"不确定",na:"不涉及"};
+    const rows = items.map((it,i) => ({
+      id:i+1, stage:it.dataset.stage,
+      question:it.querySelector(".q").textContent.replace(/^\s*\d+\s*/,""),
+      answer:it.querySelector("input:checked").value,
+      choice:it.querySelector("input:checked + span").innerText,
+      fix:it.querySelector(".fix").textContent.replace(/^建议先做这一步\s*/,"")
+    }));
+    const counts = val => rows.filter(row => row.answer === val).length;
+    const missingSteps = rows.filter(row => ["no","unknown"].includes(row.answer));
     const v = document.getElementById("verdict");
     const summary = document.getElementById("summary");
-    v.className = "verdict";
-
-    if(problems === 0){
-      v.classList.add("green");
-      v.textContent = "程序基本齐全";
-      summary.textContent = "20 项全部已做。仍建议把表决票、计票记录、公示照片和交接清单完整存档，防止事后被质疑。";
-    } else if(noList.length === 0){
-      v.classList.add("amber");
-      v.textContent = "有 " + unknownList.length + " 项不确定";
-      summary.textContent = "没有明确没做的，但不确定等于没有证据。先把不确定的逐项查实，再往下走。";
-    } else if(noList.length <= 4){
-      v.classList.add("amber");
-      v.textContent = "有 " + noList.length + " 项没做，存在被撤销或交接失败的风险";
-      summary.textContent = "已做 " + yesCount + " 项，没做 " + noList.length + " 项，不确定 " + unknownList.length + " 项。建议先补关键节点，再启动下一步。";
-    } else {
-      v.classList.add("red");
-      v.textContent = "有 " + noList.length + " 项没做，现在推进风险很高";
-      summary.textContent = "已做 " + yesCount + " 项，没做 " + noList.length + " 项，不确定 " + unknownList.length + " 项。建议暂停推进，先把决策和表决程序补齐。";
-    }
-
-    const urgent = noList.concat(unknownList)
-      .sort((a,b) => stageWeight[a.stage] - stageWeight[b.stage] || a.idx - b.idx)
-      .slice(0,3);
-
     const todo = document.getElementById("todo");
-    todo.innerHTML = "";
-    urgent.forEach(r => {
-      const li = document.createElement("li");
-      li.textContent = "【" + r.stage + "】" + r.text.replace(/是否/g, "");
+    const title = document.getElementById("todoTitle");
+    const gates = missingSteps.filter(x=>[8,9].includes(x.id));
+    const thresholds = gates.some(x=>x.answer==="no");
+    v.className = "verdict " + (thresholds ? "red" : missingSteps.length ? "amber" : "green");
+    if(thresholds){
+      v.textContent = "表决比例未达标，请复核原始票数";
+    } else if(gates.length){
+      v.textContent = "表决比例尚未核清";
+    } else if(!missingSteps.length){
+      v.textContent = "本次自检未标出待补项";
+    } else {
+      v.textContent = "还有 " + missingSteps.length + " 项需要核对";
+    }
+    const totals = Object.entries(labels).filter(([val])=>val!=="na"||counts(val)).map(([val,label])=>label+" "+counts(val)+" 项").join("，");
+    summary.textContent = totals + "。"+(missingSteps.length ? "逐项核实下列材料，可下载完整清单。" : "请保存原始票据、决议、送达和查验记录。");
+    title.textContent = missingSteps.length>3 ? "先核对这三项" : missingSteps.length ? "需要核对的项目" : "留存材料";
+    todo.replaceChildren();
+    const transfer = missingSteps.some(row=>row.id>=16);
+    document.getElementById("checkVote").hidden = !gates.length;
+    document.getElementById("checkHandover").hidden = !transfer;
+    document.getElementById("actionLinks").hidden = !transfer && !gates.length;
+    const priority = [8,9,20,19,12,14,16];
+    const order = x => priority.includes(x.id) ? priority.indexOf(x.id) : 10 + x.id;
+    const urgent = missingSteps.slice().sort((a,b)=>order(a)-order(b)).slice(0,3);
+    urgent.forEach(row=>{
+      const li=document.createElement("li");
+      const link=document.createElement("a");
+      link.href="#question-"+row.id;
+      link.textContent="第 "+row.id+" 项 · "+row.stage+" · "+row.choice;
+      link.addEventListener("click",ev=>{
+        ev.preventDefault();
+        const item=items[row.id-1];
+        item.scrollIntoView({block:"center"});
+        item.querySelector("input:checked").focus({preventScroll:true});
+      });
+      li.append(link,document.createElement("br"),row.fix);
       todo.appendChild(li);
     });
     if(!urgent.length){
-      const li = document.createElement("li");
-      li.textContent = "当前没有明显缺口，保持材料存档。";
+      const li=document.createElement("li");
+      li.textContent="把每项材料的保管人、日期和存放位置列清，遇到争议再按原件复核。";
       todo.appendChild(li);
     }
-
-    document.getElementById("result").style.display = "block";
-    document.getElementById("result").scrollIntoView({behavior:"smooth", block:"nearest"});
+    report = [
+      "广州换物业程序自检记录 · "+new Date().toLocaleDateString("zh-CN"),
+      "按填写情况生成，供核对材料使用，不判断决议或合同效力。",
+      v.textContent, totals, "",
+      ...rows.map(row=>row.id+". ["+row.choice+"] "+row.question+
+        (["no","unknown"].includes(row.answer) ? "\r\n建议："+row.fix+"\r\n待补材料________  经办人________  日期________" : "")),
+      "", "自检工具 https://wuruixiang.com/tools/huanwuye-checklist.html",
+      "交接记录 https://wuruixiang.com/yeweihui-zhinan/switching.html#handover-record"
+    ].join("\r\n");
+    result.style.display="block";
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:"start"});
   });
 
+  window.addEventListener("pageshow", ev=>{
+    if (ev.persisted) {
+      result.style.display = "none";
+      report = "";
+      notice.textContent = "";
+    }
+    updateProgress();
+  });
   updateProgress();
 })();
 </script>
