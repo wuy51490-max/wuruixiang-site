@@ -96,7 +96,7 @@
         const link = document.createElement('a');
         const label = document.createElement('small');
         label.textContent = kind;
-        link.href = href;
+        link.href = window.location?.protocol === "file:" ? href : href.replace(/^index[.]html#/, "./#");
         link.append(label, title);
         parent.append(link);
       });
