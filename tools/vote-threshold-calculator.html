@@ -131,7 +131,7 @@
     <div class="metric"><span>同意门槛（参与面积）</span><b id="mAreaYes"></b></div>
     <div class="metric"><span>同意门槛（参与人数）</span><b id="mOwnerYes"></b></div>
 
-    <p class="hint">显示比例四舍五入到两位小数。判断使用原始数值，普通事项的两项同意比例都必须严格超过一半。</p>
+    <p class="hint">接近门槛时直接显示与门槛的关系。其余比例显示到小数点后两位。判断使用原始数值，普通事项的两项同意比例都必须严格超过一半。</p>
     <p class="note" id="advice"></p>
     <p class="hint"><a href="../yeweihui-zhinan/assembly.html#gov-13">核对表决门槛与计算示例</a>　<a href="../yeweihui-legal-service.html#contact">联系吴瑞祥律师</a></p>
   </div>
@@ -205,19 +205,30 @@
 
     const areaJoinRate = pct(joinArea, totalArea);
     const ownerJoinRate = pct(joinOwners, totalOwners);
-    const joinOk = 3 * joinArea >= 2 * totalArea && 3 * joinOwners >= 2 * totalOwners;
     const special = type === "threeQuarter";
     const need = special ? 0.75 : 0.5;
     const areaYesRate = pct(yesArea, joinArea);
     const ownerYesRate = pct(yesOwners, joinOwners);
-    const yesOk = joinArea > 0 && joinOwners > 0 && (special
-      ? 4 * yesArea >= 3 * joinArea && 4 * yesOwners >= 3 * joinOwners
-      : 2 * yesArea > joinArea && 2 * yesOwners > joinOwners);
-    const minYes = special ? "（需 ≥ 75%）" : "（需 > 50%）";
-    $("mAreaJoin").textContent = fmt(areaJoinRate) + "（需 ≥ 2/3）";
-    $("mOwnerJoin").textContent = fmt(ownerJoinRate) + "（需 ≥ 2/3）";
-    $("mAreaYes").textContent = fmt(areaYesRate) + minYes;
-    $("mOwnerYes").textContent = fmt(ownerYesRate) + minYes;
+    // The label and verdict use the same integer comparison, even when percentages round alike.
+    function metric(id, rate, difference, threshold, inclusive, label) {
+      const available = Number.isFinite(rate);
+      const ok = available && (inclusive ? difference >= 0 : difference > 0);
+      const relation = difference === 0 ? "正好" : difference > 0 ? "高于" : "低于";
+      const close = fmt(rate) === fmt(threshold * 100);
+      const value = close ? relation + label : fmt(rate);
+      const rule = inclusive ? "需 ≥ " : "需 > ";
+      $(id).textContent = (available ? value + (ok ? "，达标" : "，未达标") : "无参与，无法计算")
+        + "（" + rule + label + "）";
+      return ok;
+    }
+    const areaJoined = metric("mAreaJoin", areaJoinRate, 3 * joinArea - 2 * totalArea, 2/3, true, "2/3");
+    const ownersJoined = metric("mOwnerJoin", ownerJoinRate, 3 * joinOwners - 2 * totalOwners, 2/3, true, "2/3");
+    const yesMetric = (id, rate, yes, joined) => metric(id, rate,
+      special ? 4 * yes - 3 * joined : 2 * yes - joined, need, special, special ? "75%" : "50%");
+    const areaAgreed = yesMetric("mAreaYes", areaYesRate, yesArea, joinArea);
+    const ownersAgreed = yesMetric("mOwnerYes", ownerYesRate, yesOwners, joinOwners);
+    const joinOk = areaJoined && ownersJoined;
+    const yesOk = areaAgreed && ownersAgreed;
 
     const v = $("verdict"), vs = $("verdictSub"), advice = $("advice");
     v.className = "verdict";
