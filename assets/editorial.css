@@ -258,3 +258,19 @@
 .contact-wechat a:focus-visible { outline-color: var(--gold-light); }
 .contact-wechat figcaption { margin-top: 8px; color: var(--on-navy); font-size: .875rem; }
 .contact-copy .contact-phone { display: flex; width: fit-content; }
+
+.judgments {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: 0 0 1.75rem;
+  border-block: 1px solid var(--line);
+  padding: .65rem 0;
+}
+.judgments strong { color: var(--navy); }
+.judgments a { text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 640px) {
+  .judgments { display: grid; }
+  .judgments strong { padding-block: .5rem; }
+}
